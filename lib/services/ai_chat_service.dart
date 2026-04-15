@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:docspecter/models/models.dart';
+import 'package:docspecter/services/model_download_service.dart';
 
 // ─── Model ID Constants ───────────────────────────────────────────────────────
 
@@ -90,8 +91,23 @@ class AiChatService {
       _customUrl = prefs.getString('ai_custom_url') ?? '';
 
       if (_provider == AiProvider.onDevice) {
-        await _methodChannel.invokeMethod<void>('initialize');
-        print('SPECTER_AI_INIT on-device Gemma initialized');
+        // Ensure the model file is present before asking native to load it.
+        // If the user hasn't downloaded yet, SplashScreen routes them to the
+        // download flow; we simply skip warm-up here and let cloud fallback
+        // still initialize cleanly.
+        final ready = await ModelDownloadService.instance.isModelReady();
+        if (ready) {
+          final modelPath =
+              await ModelDownloadService.instance.getModelPath();
+          print('SPECTER_AI_INIT modelPath=$modelPath');
+          await _methodChannel.invokeMethod<void>('initialize', {
+            'modelPath': modelPath,
+            'backend': 'gpu',
+          });
+          print('SPECTER_AI_INIT on-device Gemma initialized');
+        } else {
+          print('SPECTER_AI_INIT skipped — model not yet downloaded');
+        }
       }
 
       _isInitialized = true;
@@ -440,10 +456,20 @@ Rules:
     StreamSubscription<dynamic>? subscription;
 
     try {
+      // MISTAKES.md #89: the Kotlin plugin reads the system prompt from
+      // messages[0].role=='system', NOT from a top-level 'systemPrompt' key.
+      // Always prepend it to the messages list. A top-level 'systemPrompt'
+      // arg would be silently ignored → ungrounded generation, exactly the
+      // Pocketminder RAG bug we shipped rule #89 to prevent.
+      final messageList = <Map<String, dynamic>>[];
+      if (systemPrompt.isNotEmpty) {
+        messageList.add({'role': 'system', 'content': systemPrompt});
+      }
+      messageList.addAll(history);
+      messageList.add({'role': 'user', 'content': userMessage});
+
       final args = {
-        'systemPrompt': systemPrompt,
-        'messages': history,
-        'userMessage': userMessage,
+        'messages': messageList,
         'temperature': 0.85,
         'topK': 40,
         'topP': 0.95,

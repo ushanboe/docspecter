@@ -2,3 +2,12 @@
 -dontwarn com.google.mlkit.vision.text.**
 -keep class io.flutter.** { *; }
 -dontwarn io.flutter.embedding.**
+
+# LiteRT-LM (Gemma 4) — CRITICAL: native .so calls into these Java classes
+# via JNI with hardcoded method signatures. Without these keep rules R8
+# renames the classes and the native code aborts with
+# "JNI DETECTED ERROR IN APPLICATION: mid == null" inside
+# nativeCreateConversation. See MISTAKES.md #88.
+-keep class com.google.ai.edge.litertlm.** { *; }
+-keepclassmembers class com.google.ai.edge.litertlm.** { *; }
+-dontwarn com.google.ai.edge.litertlm.**

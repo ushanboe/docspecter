@@ -26,7 +26,8 @@ android {
         applicationId = "app.tateru.docspecter"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = 24
+        // LiteRT-LM (Gemma 4) requires Android 12+
+        minSdk = 31
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
@@ -48,4 +49,6 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    // On-device Gemma 4 via LiteRT-LM. Pinned to 0.10.0 (latest-verified).
+    implementation("com.google.ai.edge.litertlm:litertlm-android:0.10.0")
 }
