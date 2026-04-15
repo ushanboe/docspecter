@@ -1,0 +1,39 @@
+
+name: docspecter
+description: "Specter is a paranormal investigation app powered by on-device Gemma 4 AI (LiteRT-LM). Users speak or type questions, receive eerily personal AI-generated responses that build narrative coherence across the session, visualize real-time sensor data atmospherically, and end each investigation with an AI-written report and shareable social card. Zero account required, all data on-device, fully immersive dark UI with reactive ambient audio."
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  hive:
+  hive_flutter:
+  shared_preferences:
+  sensors_plus:
+  speech_to_text:
+  just_audio:
+  http:
+  screenshot:
+  gal:
+  share_plus:
+  google_fonts:
+  path_provider:
+  permission_handler:
+  flutter_markdown:
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints:
+  hive_generator:
+  build_runner:
+
+flutter:
+  uses-material-design: true
