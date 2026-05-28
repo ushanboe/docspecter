@@ -1,0 +1,31 @@
+{
+  "slug": "docspecter",
+  "name": "Docspecter",
+  "tagline": "Paranormal investigation app powered by on-device Gemma 4 AI (LiteRT-LM). Built with Tateru Pro Plus.",
+  "tateru_built": true,
+  "tateru_version": null,
+  "build_date": "2026-04-15",
+  "platforms": [
+    "android"
+  ],
+  "tech_stack": [
+    "flutter",
+    "hive",
+    "speech_to_text",
+    "just_audio"
+  ],
+  "features": [
+    "Session mode: start an investigation, ask questions by voice or text, get AI-generated responses in character",
+    "Narrative coherence: the session remembers earlier exchanges so later responses build on them",
+    "Atmospheric sensor visualizations: EMF-style magnetometer readout, motion trails, ambient audio spectrum",
+    "End-of-session report: AI summarizes the investigation into a readable writeup"
+  ],
+  "on_device_ai": false,
+  "store_url": null,
+  "screenshots_dir": null,
+  "build_notes_files": [],
+  "blog_eligible": true,
+  "blog_notes": "Tateru-built document utility.",
+  "is_private_repo": false,
+  "github_created_at": "2026-04-15"
+}
